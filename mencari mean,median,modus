@@ -1,0 +1,18 @@
+student_data <- read.csv("C:/Users/rizky/Downloads/student_data.csv")
+head(student_data)
+#mencari mean dan median
+summary(student_data$G3)
+
+#nilai modus
+tabel_g3 <- table(student_data$G3)
+names(tabel_g3)[tabel_g3 == max(tabel_g3)]
+
+#membangunkan grafik
+tabel_ringkasan <- aggregate(G3 ~ studytime, data = student_data, FUN = mean)
+print(tabel_ringkasan)
+hist(student_data$G3, 
+     main = "Histogram Nilai Akhir Siswa (G3)", 
+     xlab = "Nilai G3", 
+     ylab = "Frekuensi", 
+     col = "skyblue", 
+     border = "black")
